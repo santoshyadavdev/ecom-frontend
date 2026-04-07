@@ -1,0 +1,11 @@
+<div style="max-width:400px;margin:4rem auto">
+  <h2>Register</h2>
+  @if (error) { <p style="color:red">{{ error }}</p> }
+  <form [formGroup]="form" (ngSubmit)="submit()" style="display:flex;flex-direction:column;gap:1rem">
+    <input formControlName="name" placeholder="Full Name" style="padding:0.75rem;border:1px solid #ccc;border-radius:4px">
+    <input formControlName="email" type="email" placeholder="Email" style="padding:0.75rem;border:1px solid #ccc;border-radius:4px">
+    <input formControlName="password" type="password" placeholder="Password (min 6 chars)" style="padding:0.75rem;border:1px solid #ccc;border-radius:4px">
+    <button type="submit" style="padding:0.75rem;background:#1a1a2e;color:#fff;border:none;border-radius:4px;cursor:pointer">Register</button>
+  </form>
+  <p style="margin-top:1rem">Already have an account? <a routerLink="/login">Login</a></p>
+</div>

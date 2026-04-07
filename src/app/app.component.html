@@ -1,0 +1,17 @@
+<nav style="display:flex;gap:1rem;padding:1rem;background:#1a1a2e;color:#fff;align-items:center">
+  <a routerLink="/" style="color:#fff;text-decoration:none;font-weight:bold;font-size:1.2rem">🛍 EcomApp</a>
+  <a routerLink="/products" style="color:#eee;text-decoration:none">Products</a>
+  <span style="flex:1"></span>
+  @if (auth.isLoggedIn()) {
+    <a routerLink="/cart" style="color:#eee;text-decoration:none">Cart ({{ cart.itemCount }})</a>
+    <a routerLink="/orders" style="color:#eee;text-decoration:none">Orders</a>
+    <span style="color:#ccc">{{ auth.currentUser()?.name }}</span>
+    <button (click)="auth.logout()" style="cursor:pointer">Logout</button>
+  } @else {
+    <a routerLink="/login" style="color:#eee;text-decoration:none">Login</a>
+    <a routerLink="/register" style="color:#eee;text-decoration:none">Register</a>
+  }
+</nav>
+<main style="padding:2rem;max-width:1200px;margin:0 auto">
+  <router-outlet />
+</main>

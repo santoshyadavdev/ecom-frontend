@@ -1,0 +1,15 @@
+<div style="max-width:500px">
+  <h2>Checkout</h2>
+  @if (error) { <p style="color:red">{{ error }}</p> }
+  <form [formGroup]="form" (ngSubmit)="submit()" style="display:flex;flex-direction:column;gap:1rem">
+    <input formControlName="name" placeholder="Full Name" style="padding:0.75rem;border:1px solid #ccc;border-radius:4px">
+    <input formControlName="street" placeholder="Street Address" style="padding:0.75rem;border:1px solid #ccc;border-radius:4px">
+    <input formControlName="city" placeholder="City" style="padding:0.75rem;border:1px solid #ccc;border-radius:4px">
+    <input formControlName="state" placeholder="State" style="padding:0.75rem;border:1px solid #ccc;border-radius:4px">
+    <input formControlName="zip" placeholder="ZIP Code" style="padding:0.75rem;border:1px solid #ccc;border-radius:4px">
+    <input formControlName="country" placeholder="Country" style="padding:0.75rem;border:1px solid #ccc;border-radius:4px">
+    <button type="submit" [disabled]="loading" style="padding:0.75rem;background:#1a1a2e;color:#fff;border:none;border-radius:4px;cursor:pointer">
+      {{ loading ? 'Placing Order...' : 'Place Order' }}
+    </button>
+  </form>
+</div>

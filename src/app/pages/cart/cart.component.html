@@ -1,0 +1,21 @@
+<h2>Your Cart</h2>
+@if (cartService.cart().items.length === 0) {
+  <p>Your cart is empty. <a routerLink="/products">Browse products</a></p>
+} @else {
+  <div style="display:flex;flex-direction:column;gap:1rem;max-width:600px">
+    @for (item of cartService.cart().items; track item.productId) {
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem;border:1px solid #eee;border-radius:8px">
+        <div>
+          <strong>{{ item.name }}</strong>
+          <p style="margin:0;color:#555">${{ item.price }} × {{ item.quantity }}</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem">
+          <strong>${{ item.price * item.quantity }}</strong>
+          <button (click)="remove(item.productId)" style="background:#e74c3c;color:#fff;border:none;border-radius:4px;padding:0.25rem 0.5rem;cursor:pointer">Remove</button>
+        </div>
+      </div>
+    }
+    <div style="text-align:right;font-size:1.25rem;font-weight:bold">Total: ${{ cartService.total }}</div>
+    <a routerLink="/checkout" style="background:#1a1a2e;color:#fff;padding:0.75rem 2rem;border-radius:8px;text-decoration:none;text-align:center">Proceed to Checkout</a>
+  </div>
+}
